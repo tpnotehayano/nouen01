@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>麻生川農園 魅力棚卸しワークシート</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== WORK PALETTE BRAND COLORS ===== */
+  :root {
+    --wp-yellow:  #FFE100;
+    --wp-cyan:    #00A0E8;
+    --wp-magenta: #E4007E;
+    --wp-gray-lt: #9F9FA0;
+    --wp-gray-dk: #717071;
+    --wp-black:   #221815;
+
+    --bg:         #F7F7F5;
+    --paper:      #FFFFFF;
+    --ink:        #1A1715;
+    --muted:      #6B6968;
+    --border:     #E2E2E0;
+    --rule:       #EDEDEB;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 40px auto;
+    background: var(--paper);
+    box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+  }
+
+  /* ===================== COVER ===================== */
+  .cover {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--wp-black);
+  }
+
+  /* Large decorative geometry */
+  .cover-geo {
+    position: absolute;
+    top: 0; right: 0;
+    width: 480px;
+    height: 480px;
+    opacity: 0.07;
+  }
+
+  .cover-geo-2 {
+    position: absolute;
+    bottom: -60px; left: -60px;
+    width: 320px;
+    height: 320px;
+    opacity: 0.05;
+  }
+
+  /* Accent strip at top */
+  .cover-stripe {
+    display: flex;
+    height: 6px;
+    flex-shrink: 0;
+  }
+  .cs-y { flex: 1; background: var(--wp-yellow); }
+  .cs-c { flex: 1; background: var(--wp-cyan); }
+  .cs-m { flex: 1; background: var(--wp-magenta); }
+  .cs-g { flex: 1; background: var(--wp-gray-lt); }
+
+  .cover-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 52px 64px 64px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Logo SVG */
+  .logo-wrap {
+    margin-bottom: 72px;
+  }
+
+  .cover-program-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--wp-gray-lt);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    font-weight: 500;
+    margin-bottom: 28px;
+  }
+
+  .cover-program-tag::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--wp-gray-lt);
+  }
+
+  .cover-heading {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .cover-heading .accent-y { color: var(--wp-yellow); }
+  .cover-heading .accent-c { color: var(--wp-cyan); }
+  .cover-heading .accent-m { color: var(--wp-magenta); }
+
+  .cover-sub {
+    font-size: 14px;
+    color: var(--wp-gray-lt);
+    letter-spacing: 0.08em;
+    margin-bottom: 56px;
+  }
+
+  /* Intent box */
+  .intent-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-left: 3px solid var(--wp-cyan);
+    border-radius: 0 8px 8px 0;
+    padding: 22px 28px;
+    max-width: 540px;
+    margin-bottom: 52px;
+  }
+
+  .intent-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--wp-cyan);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .intent-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.9;
+  }
+
+  .intent-text strong { color: white; }
+
+  /* Step flow */
+  .flow-label {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--wp-gray-lt);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+
+  .flow-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 56px;
+  }
+
+  .flow-step {
+    flex: 1;
+    padding: 14px 10px;
+    border-radius: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    position: relative;
+  }
+
+  .flow-step.active {
+    background: var(--wp-cyan);
+    border-color: var(--wp-cyan);
+  }
+
+  .flow-step-num {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 5px;
+  }
+  .flow-step.active .flow-step-num { color: rgba(0,0,0,0.5); }
+
+  .flow-step-name {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.4;
+  }
+  .flow-step.active .flow-step-name { color: var(--wp-black); font-weight: 700; }
+
+  /* Participant fields */
+  .cover-fields {
+    display: flex;
+    gap: 24px;
+    margin-bottom: 32px;
+    justify-content: center;
+  }
+
+  .cover-field {
+    flex: 0 0 auto;
+    min-width: 180px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 8px;
+    text-align: center;
+  }
+
+  .cover-field-label {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--wp-gray-lt);
+    margin-bottom: 6px;
+  }
+
+  .cover-field-line {
+    height: 22px;
+  }
+
+  .cover-copy {
+    font-size: 11px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.08em;
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  /* ===== SAVE BAR ===== */
+  .save-bar {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .save-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--wp-cyan);
+    color: var(--wp-black);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,160,232,0.35);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+  }
+  .save-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(0,160,232,0.45);
+  }
+  .save-btn:active { transform: translateY(0); }
+
+  .save-btn.saved {
+    background: #2CC06A;
+    box-shadow: 0 4px 16px rgba(44,192,106,0.35);
+  }
+
+  .save-status {
+    background: rgba(34,24,21,0.85);
+    backdrop-filter: blur(6px);
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    letter-spacing: 0.08em;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+  .save-status.show { opacity: 1; }
+
+  @media print {
+    .save-bar { display: none; }
+  }
+
+  /* ===================== WORKSHEET PAGES ===================== */
+  .ws-page {
+    padding: 0;
+    border-top: 1px solid var(--border);
+    page-break-before: always;
+  }
+
+  /* Page top bar */
+  .ws-topbar {
+    display: flex;
+    align-items: stretch;
+    height: 56px;
+    background: var(--wp-black);
+  }
+
+  .ws-topbar-color {
+    width: 6px;
+    flex-shrink: 0;
+  }
+
+  .ws-topbar-inner {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+  }
+
+  .ws-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ws-work-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    padding: 4px 10px;
+    border-radius: 3px;
+    color: var(--wp-black);
+  }
+
+  .ws-page-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    letter-spacing: 0.05em;
+  }
+
+  .ws-page-num {
+    font-size: 11px;
+    color: var(--wp-gray-lt);
+    letter-spacing: 0.15em;
+  }
+
+  .ws-body {
+    padding: 36px 48px 52px;
+  }
+
+  /* Hint box */
+  .hint-box {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: #FFFBF0;
+    border: 1.5px solid #F0DC80;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 32px;
+    font-size: 12px;
+    color: #6B5800;
+    line-height: 1.75;
+  }
+
+  .hint-icon { font-size: 18px; flex-shrink: 0; padding-top: 1px; }
+  .hint-text strong { display: block; font-weight: 700; color: #8b6f00; margin-bottom: 2px; }
+
+  /* Section */
+  .section { margin-bottom: 36px; }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--rule);
+  }
+
+  .sec-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sec-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    flex: 1;
+  }
+
+  .sec-hint {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 2px;
+    line-height: 1.5;
+  }
+
+  /* Info table */
+  .info-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+
+  .info-tbl th {
+    background: #F5F5F3;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--wp-gray-dk);
+    padding: 11px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    width: 130px;
+    vertical-align: top;
+  }
+
+  .info-tbl td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+    vertical-align: top;
+    background: white;
+    min-height: 44px;
+    line-height: 1.8;
+  }
+
+  /* tall tdはpadding増やして余白感を出す */
+  .info-tbl td.td-tall {
+    min-height: 80px;
+  }
+
+  .info-tbl tr:last-child th,
+  .info-tbl tr:last-child td { border-bottom: none; }
+
+  /* Write card */
+  .card-grid { display: grid; gap: 10px; }
+  .card-grid-2 { grid-template-columns: 1fr 1fr; }
+  .card-grid-1 { grid-template-columns: 1fr; }
+
+  .write-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    min-height: 80px;
+  }
+
+  .write-card-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .write-card-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  .wlines {
+    background-image: repeating-linear-gradient(
+      transparent, transparent 27px, #E8E6E3 27px, #E8E6E3 28px
+    );
+    background-position: 0 14px;
+    min-height: 52px;
+    overflow: hidden;
+  }
+
+  .write-area {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+
+  /* Q block (numbered) */
+  .q-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+
+  .q-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+    color: white;
+    margin-top: 1px;
+  }
+
+  .q-content { flex: 1; }
+  .q-text {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .q-write {
+    background-image: repeating-linear-gradient(
+      transparent, transparent 27px, #E8E6E3 27px, #E8E6E3 28px
+    );
+    background-position: 0 2px;
+    min-height: 52px;
+  }
+
+  /* Check list */
+  .check-list { display: flex; flex-direction: column; gap: 8px; }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .check-item:has(.check-input:checked) {
+    border-color: var(--wp-cyan);
+    background: #F0FAFF;
+  }
+
+  /* Hide native checkbox */
+  .check-input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  /* Custom checkbox visual */
+  .check-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background 0.15s, border-color 0.15s;
+    user-select: none;
+  }
+  .check-input:checked + .check-label {
+    background: var(--wp-cyan);
+    border-color: var(--wp-cyan);
+  }
+  .check-label .check-icon {
+    display: none;
+  }
+  .check-input:checked + .check-label .check-icon {
+    display: block;
+  }
+
+  .check-meta { flex: 1; }
+  .check-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .check-desc { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .check-write {
+    flex: 1.5;
+    border-bottom: 1px solid var(--border);
+    min-height: 22px;
+    align-self: flex-end;
+  }
+
+  /* Photo grid */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .photo-card {
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+  }
+
+  .photo-slot {
+    height: 88px;
+    background: #F5F5F3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .photo-slot-icon { font-size: 26px; opacity: 0.3; }
+  .photo-slot-txt { font-size: 10px; color: #aaa; text-align: center; line-height: 1.4; }
+
+  .photo-body { padding: 10px 12px; }
+  .photo-name { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+  .photo-ideal { font-size: 10px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+
+  .ok-row { display: flex; gap: 6px; }
+  .ok-btn {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+  }
+  .ok-btn.ok { background: #E8F6EE; color: #1A8040; border: 1.5px solid #9EDAB8; }
+  .ok-btn.ng { background: #FEE8F0; color: #CC0060; border: 1.5px solid #F5A0C5; }
+/* Utility */
+  .sp { height: 24px; }
+  .sp-sm { height: 14px; }
+
+  /* ===== LIFE PLAN TABLE ===== */
+  .lp-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    border: 1.5px solid var(--border);
+  }
+
+  .lp-tbl {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    background: white;
+  }
+
+  .lp-tbl thead tr {
+    background: var(--wp-black);
+  }
+
+  .lp-th-label {
+    width: 90px;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--wp-gray-lt);
+    letter-spacing: 0.1em;
+    text-align: left;
+    border-right: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .lp-th-year {
+    padding: 10px 8px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    min-width: 110px;
+  }
+  .lp-th-year:last-child { border-right: none; }
+
+  .lp-year-num {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: white;
+    line-height: 1.3;
+  }
+
+  .lp-year-sub {
+    display: block;
+    font-size: 10px;
+    color: var(--wp-gray-lt);
+    margin-top: 2px;
+  }
+
+  .lp-td-label {
+    padding: 10px 12px;
+    background: #F7F6F4;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    vertical-align: middle;
+    white-space: nowrap;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .lp-cat-icon {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 2px;
+  }
+
+  .lp-td-write {
+    padding: 10px 10px;
+    vertical-align: top;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 72px;
+    outline: none;
+    cursor: text;
+    transition: background 0.15s;
+  }
+  .lp-td-write:last-child { border-right: none; }
+  .lp-td-write:focus { background: #F5FBFF; }
+  .lp-td-write:empty::before {
+    content: attr(data-ph);
+    color: #CCCAC7;
+    font-size: 11px;
+    pointer-events: none;
+  }
+
+  .lp-row-last .lp-td-label,
+  .lp-row-last .lp-td-write { border-bottom: none; }
+
+  /* テーマ一言カード */
+  .lp-theme-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .lp-theme-card {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .lp-theme-card.lp-theme-wide { flex: 1; }
+
+  .lp-theme-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .lp-theme-kanji {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: var(--wp-magenta);
+    text-align: center;
+    min-width: 70px;
+    min-height: 64px;
+    outline: none;
+    cursor: text;
+    line-height: 1.1;
+  }
+  .lp-theme-kanji:empty::before {
+    content: attr(data-ph);
+    color: #DDD;
+    font-size: 36px;
+    pointer-events: none;
+  }
+
+  .lp-theme-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    min-height: 56px;
+    outline: none;
+    cursor: text;
+    line-height: 1.8;
+  }
+  .lp-theme-text:empty::before {
+    content: attr(data-ph);
+    color: #CCCAC7;
+    font-size: 12px;
+    pointer-events: none;
+  }
+
+  @media (max-width: 640px) {
+    .lp-theme-row { flex-direction: column; }
+    .lp-theme-kanji { font-size: 40px; text-align: left; }
+  }
+  .cover-field-input-wrap { margin-top: 4px; }
+
+  .cover-input {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 13px;
+    width: 100%;
+    padding: 4px 2px;
+    outline: none;
+    transition: border-color 0.2s;
+    letter-spacing: 0.03em;
+    text-align: center;
+  }
+  .cover-input:focus {
+    border-bottom-color: var(--wp-cyan);
+  }
+  .cover-input::placeholder { color: rgba(255,255,255,0.25); }
+
+  /* Editable table cells */
+  td[contenteditable] {
+    outline: none;
+    cursor: text;
+    background: white;
+    min-height: 44px;
+    line-height: 1.8;
+    transition: background-color 0.15s;
+  }
+  td[contenteditable]:focus {
+    background-color: #F5FBFF;
+    box-shadow: inset 0 0 0 2px rgba(0,160,232,0.2);
+  }
+  td[contenteditable]:empty::before {
+    content: attr(data-ph);
+    color: #BFBDBA;
+    font-size: 12px;
+    pointer-events: none;
+  }
+
+  /* Editable write areas */
+  .editable-area {
+    outline: none;
+    cursor: text;
+    transition: background-color 0.15s, box-shadow 0.15s;
+    min-height: 80px;
+  }
+  .editable-area:focus {
+    background-color: #FAFAF8;
+    box-shadow: inset 0 0 0 2px rgba(0,160,232,0.18);
+    border-color: rgba(0,160,232,0.4);
+  }
+  .editable-area:empty::before {
+    content: attr(data-ph);
+    color: #C0BEBB;
+    font-size: 12px;
+    pointer-events: none;
+    display: block;
+  }
+  .editable-area.tall { min-height: 120px; }
+  .editable-area.short { min-height: 52px; }
+
+  /* Q write editable */
+  .q-write-input {
+    outline: none;
+    cursor: text;
+    min-height: 52px;
+    background-image: repeating-linear-gradient(
+      transparent, transparent 27px, #E8E6E3 27px, #E8E6E3 28px
+    );
+    background-position: 0 2px;
+    padding: 2px 0;
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 27px;
+    transition: background-color 0.15s;
+  }
+  .q-write-input:focus { background-color: #FAFAF8; }
+  .q-write-input:empty::before {
+    content: attr(data-ph);
+    color: #C0BEBB;
+    font-size: 12px;
+    pointer-events: none;
+    line-height: 1.5;
+  }
+
+  /* check-write input */
+  .check-write-input {
+    flex: 1.5;
+    border-bottom: 1px solid var(--border);
+    min-height: 22px;
+    align-self: flex-end;
+    outline: none;
+    cursor: text;
+    font-size: 12px;
+    color: var(--ink);
+    padding-bottom: 2px;
+    transition: border-color 0.15s;
+  }
+  .check-write-input:focus { border-bottom-color: var(--wp-cyan); }
+  .check-write-input:empty::before {
+    content: '記入';
+    color: #D0CECC;
+    font-size: 11px;
+    pointer-events: none;
+  }
+
+  /* OK/NG toggle buttons */
+  .ok-btn {
+    user-select: none;
+    transition: all 0.15s;
+  }
+  .ok-btn.selected-ok {
+    background: #1A8040 !important;
+    color: white !important;
+    border-color: #1A8040 !important;
+  }
+  .ok-btn.selected-ng {
+    background: #CC0060 !important;
+    color: white !important;
+    border-color: #CC0060 !important;
+  }
+/* Cover field line (old, now replaced) */
+  .cover-field-line { height: 22px; }
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width: 640px) {
+
+    /* --- Global --- */
+    body { background: var(--wp-black); }
+
+    .page {
+      margin: 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    /* wlines: スマホでは罫線不要、クリーンな背景に */
+    .wlines {
+      background-image: none;
+      background-color: #FAFAF8;
+      border-radius: 4px;
+    }
+    .editable-area.short { min-height: 40px; }
+
+    /* --- Cover --- */
+    .cover { min-height: 100svh; }
+
+    .cover-geo { width: 260px; height: 260px; opacity: 0.05; }
+    .cover-geo-2 { width: 180px; height: 180px; bottom: -30px; left: -30px; }
+
+    .cover-body { padding: 32px 24px 48px; }
+
+    .logo-wrap { margin-bottom: 40px; }
+
+    .cover-heading { font-size: 30px; }
+    .cover-sub { font-size: 12px; margin-bottom: 32px; }
+
+    .intent-box {
+      max-width: 100%;
+      padding: 16px 18px;
+      margin-bottom: 32px;
+    }
+    .intent-text { font-size: 12px; }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 36px;
+    }
+    .flow-step { padding: 10px 8px; }
+    .flow-step-name { font-size: 10px; }
+
+    .cover-fields {
+      flex-direction: column;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .cover-field {
+      min-width: 0;
+      text-align: left;
+    }
+    .cover-input { text-align: left; font-size: 14px; }
+
+    /* --- Worksheet topbar --- */
+    .ws-topbar { height: auto; min-height: 48px; }
+    .ws-topbar-inner {
+      padding: 10px 16px;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ws-page-title { font-size: 13px; }
+    .ws-work-badge { font-size: 9px; padding: 3px 8px; }
+    .ws-page-num { font-size: 10px; }
+
+    /* --- Worksheet body --- */
+    .ws-body { padding: 20px 16px 36px; }
+
+    .hint-box { padding: 12px 14px; font-size: 11px; gap: 10px; }
+    .hint-icon { font-size: 16px; }
+
+    .sec-title { font-size: 14px; }
+
+    /* --- Info table: stack layout on mobile --- */
+    .info-tbl,
+    .info-tbl thead,
+    .info-tbl tbody,
+    .info-tbl th,
+    .info-tbl td,
+    .info-tbl tr {
+      display: block;
+      width: 100%;
+    }
+
+    .info-tbl { border: none; background: transparent; }
+
+    .info-tbl tr {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .info-tbl th {
+      width: 100%;
+      white-space: normal;
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
+      font-size: 11px;
+      padding: 8px 14px;
+      background: #F0F0EE;
+    }
+
+    .info-tbl td {
+      border-bottom: none;
+      padding: 10px 14px;
+      min-height: 44px;
+      font-size: 13px;
+    }
+
+    .info-tbl td.td-tall { min-height: 72px; }
+
+    .info-tbl tr:last-child th { border-bottom: 1px solid var(--border); }
+
+    /* --- Card grid: 1col on mobile --- */
+    .card-grid-2 { grid-template-columns: 1fr; }
+
+    /* --- Q block --- */
+    .q-block { padding: 12px 14px; gap: 10px; }
+    .q-text { font-size: 12px; }
+    .q-write-input { font-size: 13px; line-height: 1.8; background-image: none; min-height: 48px; }
+
+    /* --- Check list --- */
+    .check-item { padding: 10px 12px; gap: 10px; flex-wrap: wrap; }
+    .check-meta { flex: 1; min-width: 0; }
+    .check-name { font-size: 12px; }
+    .check-write-input {
+      flex: 0 0 100%;
+      border-bottom: 1px solid var(--border);
+      border-top: 1px dashed var(--rule);
+      padding-top: 6px;
+      margin-top: 4px;
+      min-height: 28px;
+    }
+
+    /* --- Photo grid: 2col on mobile --- */
+    .photo-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .photo-slot { height: 72px; }
+    .photo-slot-icon { font-size: 22px; }
+    .photo-slot-txt { font-size: 9px; }
+    .photo-body { padding: 8px 10px; }
+    .photo-name { font-size: 10px; }
+    .photo-ideal { font-size: 9px; margin-bottom: 6px; }
+    .ok-btn { font-size: 9px; padding: 2px 7px; }
+
+    /* --- Summary section --- */
+/* --- Save bar --- */
+    .save-bar { bottom: 16px; right: 12px; left: 12px; justify-content: flex-end; }
+    .save-btn { font-size: 12px; padding: 10px 16px; width: auto; }
+    .save-status { font-size: 10px; }
+  }
+
+  @media (max-width: 380px) {
+    .cover-heading { font-size: 26px; }
+    .photo-grid { grid-template-columns: 1fr; }
+    .flow-row { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; max-width: 100%; }
+    .ws-page { page-break-before: always; }
+    .cover { page-break-after: always; }
+    .cover-input,
+[contenteditable]:empty::before { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== COVER ===== -->
+  <div class="cover">
+    <!-- Decorative SVG geometry -->
+    <svg class="cover-geo" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="240" height="240" x="240" fill="white"/>
+      <polygon points="480,0 240,240 480,240" fill="white"/>
+      <polygon points="240,240 240,480 480,480" fill="white"/>
+      <circle cx="240" cy="120" r="88" fill="white"/>
+    </svg>
+    <svg class="cover-geo-2" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect width="160" height="160" x="160" fill="white"/>
+      <polygon points="320,0 160,160 320,160" fill="white"/>
+      <circle cx="160" cy="80" r="60" fill="white"/>
+    </svg>
+
+    <!-- Stripe -->
+    <div class="cover-stripe">
+      <div class="cs-y"></div>
+      <div class="cs-c"></div>
+      <div class="cs-m"></div>
+      <div class="cs-g"></div>
+    </div>
+
+    <div class="cover-body">
+      <!-- Logo SVG (faithfully reconstructed) -->
+      <div class="logo-wrap">
+        <svg width="200" height="72" viewBox="0 0 200 72" xmlns="http://www.w3.org/2000/svg">
+          <!-- Mark: 2x2 grid, each cell 22x22, total 44x44 -->
+          <!-- BG: light gray L-shape (top-left + bottom-left + top-right) -->
+          <polygon points="0,44 0,22 22,22 22,0 44,0 44,44" fill="#9F9FA0"/>
+          <!-- Magenta: bottom-right cell -->
+          <rect x="22" y="22" width="22" height="22" fill="#E4007E"/>
+          <!-- Cyan triangle: top-right (diagonal) -->
+          <polygon points="44,0 22,0 44,22" fill="#00A0E8"/>
+          <!-- Cyan triangle: bottom-left -->
+          <polygon points="22,22 0,22 0,44" fill="#00A0E8"/>
+          <!-- Yellow circle: top-left area -->
+          <circle cx="11" cy="11" r="9.5" fill="#FFE100"/>
+
+          <!-- "WORK" text at y=54, letter-spaced -->
+          <text x="0" y="54" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#00A0E8">W</text>
+          <text x="14" y="54" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#E4007E">O</text>
+          <text x="27" y="54" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#FFE100">R</text>
+          <text x="40" y="54" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#9F9FA0">K</text>
+          <!-- "PALETTE" text at y=66 -->
+          <text x="0" y="66" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#E4007E">P</text>
+          <text x="13" y="66" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#9F9FA0">A</text>
+          <text x="26" y="66" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#00A0E8">L</text>
+          <text x="36" y="66" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#FFE100">E</text>
+          <text x="48" y="66" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#9F9FA0">T</text>
+          <text x="60" y="66" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#E4007E">T</text>
+          <text x="72" y="66" font-family="'Noto Sans JP', Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.5" fill="#00A0E8">E</text>
+        </svg>
+      </div>
+
+      <div class="cover-program-tag">ASAGAWA FARM × WORK PALETTE</div>
+
+      <h1 class="cover-heading">
+        農園の<span class="accent-y">魅力</span><br>
+        <span class="accent-c">棚卸し</span>ワークシート
+      </h1>
+      <div class="cover-sub">麻生川農園 販促体制づくり支援プログラム ／ STEP 1</div>
+
+      <div class="intent-box">
+        <div class="intent-label">このワークシートの目的</div>
+        <div class="intent-text">
+          農園の魅力を家族みんなで<strong>「言葉と写真」</strong>に整理します。<br>
+          ここで書き出した内容は、<strong>高校生のWebサイト制作・中学生の動画制作・小学生のアプリ開発</strong>、すべてのSTEPの土台になります。<br>
+          お母様がここで整理した農園の魅力と想いが、娘さんたちの作品に一貫して息づきます。
+        </div>
+      </div>
+
+      <div class="flow-label">PROGRAM FLOW</div>
+      <div class="flow-row">
+        <div class="flow-step active">
+          <div class="flow-step-num">STEP 1</div>
+          <div class="flow-step-name">魅力の棚卸し<br>（お母様）</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">STEP 2</div>
+          <div class="flow-step-name">Web制作<br>（高校生）</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">STEP 3</div>
+          <div class="flow-step-name">動画制作<br>（中学生）</div>
+        </div>
+        <div class="flow-step">
+          <div class="flow-step-num">STEP 4</div>
+          <div class="flow-step-name">アプリ開発<br>（小学5年）</div>
+        </div>
+      </div>
+
+      <div class="cover-fields">
+        <div class="cover-field">
+          <div class="cover-field-label">受 講 日</div>
+          <div class="cover-field-input-wrap">
+            <input class="cover-input" type="text" value="2026年4月3日（金）" id="field-date">
+          </div>
+        </div>
+        <div class="cover-field">
+          <div class="cover-field-label">受 講 者</div>
+          <div class="cover-field-input-wrap">
+            <input class="cover-input" type="text" value="麻生川 真樹代 様" id="field-attendee">
+          </div>
+        </div>
+        <div class="cover-field">
+          <div class="cover-field-label">担当教員</div>
+          <div class="cover-field-input-wrap">
+            <input class="cover-input" type="text" value="早野 光平" id="field-teacher">
+          </div>
+        </div>
+      </div>
+
+      <div class="cover-copy">
+        本ワークシートの無断転用はご遠慮ください ／ Work Palette Inc.
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===== PAGE 1: 農園の基本情報 ===== -->
+  <div class="ws-page">
+    <div class="ws-topbar">
+      <div class="ws-topbar-color" style="background: var(--wp-cyan);"></div>
+      <div class="ws-topbar-inner">
+        <div class="ws-topbar-left">
+          <div class="ws-work-badge" style="background: var(--wp-cyan);">WORK 1</div>
+          <div class="ws-page-title">農園の基本情報を整理する</div>
+        </div>
+        <div class="ws-page-num">PAGE 1 / 8</div>
+      </div>
+    </div>
+    <div class="ws-body">
+
+      <div class="hint-box">
+        <div class="hint-icon">💡</div>
+        <div class="hint-text">
+          <strong>ワークのポイント</strong>
+          Webサイトを見るお客様は「初めて農園を知る人」です。当たり前と思っていることも、丁寧に書いてみましょう。
+        </div>
+      </div>
+
+      <!-- 代表者プロフィール -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-yellow);"></div>
+          <div>
+            <div class="sec-title">代表者プロフィール（お母様のキャリア）</div>
+            <div class="sec-hint">農業以外の経歴やスキルも、農園の「強み」や「個性」になります</div>
+          </div>
+        </div>
+        <table class="info-tbl">
+          <tr>
+            <th>お名前</th>
+            <td contenteditable="true" data-ph="例：麻生川 真樹代">麻生川 真樹代（6字）</td>
+          </tr>
+          <tr>
+            <th>農業を始める前の<br>お仕事・経歴</th>
+            <td contenteditable="true" data-ph="例：会社員（営業職）、専業主婦、飲食業など…" class="td-tall">大手食品メーカーで約10年間、法人営業・商品企画に従事。バイヤーや飲食店との商談経験を通じ、「食が人の心をどう動かすか」を肌で感じてきた。退職後、父が守り続けた農地を引き継ぐことを決意。（93字）</td>
+          </tr>
+          <tr>
+            <th>持っているスキル・<br>資格・得意なこと</th>
+            <td contenteditable="true" data-ph="例：調理師免許、接客・販売経験、SNS、簿記など…" class="td-tall">法人営業力（提案・交渉・プレゼン）／食品業界の商流・マーケティング知識／SNS運用・写真撮影／家庭料理・レシピ開発（水茄子の糠漬け・マンゴースムージーなど）（78字）</td>
+          </tr>
+          <tr>
+            <th>農業に活きていると<br>感じる経験・スキル</th>
+            <td contenteditable="true" data-ph="例：人と話すのが得意なので直売で活かせている…" class="td-tall">「食品の価値をどう言葉にするか」を職業として磨いてきた経験が、農園のブランディングに直結している。バイヤー目線で「売れる食品の条件」を知っているからこそ、自分の農産物の弱点と強みを客観的に見られる。（99字）</td>
+          </tr>
+          <tr>
+            <th>農業をする上で<br>大切にしている想い</th>
+            <td contenteditable="true" data-ph="例：家族と一緒に働きたい、地域に根ざしたい…" class="td-tall">「食べることは、生きること。農業は、その入口を守ることだ」と思っている。娘たちが将来どんな道を選んでも、ここで学んだ「本物の食」の感覚が生きる力になると信じている。（82字）</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 農園プロフィール -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-cyan);"></div>
+          <div>
+            <div class="sec-title">農園のプロフィール</div>
+            <div class="sec-hint">基本情報をまとめます</div>
+          </div>
+        </div>
+        <table class="info-tbl">
+          <tr>
+            <th>農園名（正式）</th>
+            <td contenteditable="true" data-ph="例：麻生川農園">麻生川農園（5字）</td>
+          </tr>
+          <tr>
+            <th>所在地・エリア</th>
+            <td contenteditable="true" data-ph="例：〇〇県〇〇市">大阪府岸和田市（7字）</td>
+          </tr>
+          <tr>
+            <th>農業を始めた年</th>
+            <td contenteditable="true" data-ph="例：2005年ごろ">父の代から数えると約40年。真樹代が本格的に引き継いだのは2018年頃。（36字）</td>
+          </tr>
+          <tr>
+            <th>農場の広さ</th>
+            <td contenteditable="true" data-ph="例：約〇〇アール">約30アール（水茄子畑・マンゴー温室を含む）（22字）</td>
+          </tr>
+          <tr>
+            <th>育てている<br>作物・品種</th>
+            <td contenteditable="true" data-ph="例：コシヒカリ、ミニトマト、ナス…" class="td-tall">【泉州水茄子】大阪・泉州地方の伝統野菜。皮が薄くてやわらかく、生でかじれるほどの瑞々しさが特徴。糠漬けにすると絶品。【紅まどんな型マンゴー】温室栽培。濃厚な甘みとなめらかな果肉が特徴の希少品種。関西ではまだ珍しい。（107字）</td>
+          </tr>
+          <tr>
+            <th>収穫の時期</th>
+            <td contenteditable="true" data-ph="例：7月〜9月（トマト）、10月（稲）">水茄子：6月〜8月（最盛期は6月下旬〜7月）／マンゴー：7月〜8月（完熟自然落下を目安に収穫）（47字）</td>
+          </tr>
+          <tr>
+            <th>販売・流通方法</th>
+            <td contenteditable="true" data-ph="例：直売所、道の駅、ネット販売">ネット直販メイン（自社ECサイト・食べチョク）／ギフト需要向けの産地直送／一部、飲食店へのB2B卸（49字）</td>
+          </tr>
+          <tr>
+            <th>栽培のこだわり</th>
+            <td contenteditable="true" data-ph="例：農薬を減らした栽培、自家製堆肥を使用…" class="td-tall">「土が元気であれば、作物は自然と美味しくなる」という父の教えを受け継ぎ、毎年自家製の堆肥を仕込む。化学肥料に頼らず、微生物が豊かに生きる土壌環境を30年かけてつくってきた。農薬も必要最小限に留め、土本来の力で育てることにこだわっている。（118字）</td>
+          </tr>
+        </table>
+      </div>
+
+      <!-- 農業を始めたきっかけ -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-magenta);"></div>
+          <div>
+            <div class="sec-title">農業を始めたきっかけ・ストーリー</div>
+            <div class="sec-hint">お客様が一番気になるのは「人」のストーリーです。自由に書いてみましょう</div>
+          </div>
+        </div>
+        <div class="write-area wlines editable-area tall" contenteditable="true" data-ph="農業を始めたきっかけやストーリーを自由に書いてみましょう…">子どもの頃から、夏になると父の水茄子畑に連れて行ってもらうのが楽しみでした。早朝の畑で、露に濡れた紫色の水茄子を父が手でもいで、その場でかじらせてくれた。あの瑞々しさと甘みは、今でも私の「美味しさの基準」になっています。
+
+大人になって食品メーカーで営業として働くうちに、「食品の価値を言葉にして届ける」仕事の面白さに気づきました。バイヤーや飲食店のシェフと話せば話すほど、本当に美味しいものは「誰がどんな想いでつくったか」まで含めて価値になる、と確信するようになっていきました。
+
+そんな時、父が「そろそろ一緒にやらないか」と声をかけてくれました。渡りに船でした。「売る側」として磨いてきたキャリアを、「届ける側」として活かせる——しかも父が40年かけてつくり上げた泉州の土で。
+
+最初にマンゴーの苗を温室に植えた日のことは今でも覚えています。「大阪でマンゴーを育てる」なんて誰も聞いたことがない。でもだからこそ、面白い。水茄子という泉州の宝と、マンゴーという南国の宝が、岸和田の土の上で出会う農園——それが麻生川農園です。（457字）</div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===== PAGE 3: 魅力の深掘り ===== -->
+  <div class="ws-page">
+    <div class="ws-topbar">
+      <div class="ws-topbar-color" style="background: var(--wp-magenta);"></div>
+      <div class="ws-topbar-inner">
+        <div class="ws-topbar-left">
+          <div class="ws-work-badge" style="background: var(--wp-magenta);">WORK 2</div>
+          <div class="ws-page-title">農園の「なぜ」を深掘りする</div>
+        </div>
+        <div class="ws-page-num">PAGE 2 / 8</div>
+      </div>
+    </div>
+    <div class="ws-body">
+
+      <div class="hint-box">
+        <div class="hint-icon">🔍</div>
+        <div class="hint-text">
+          <strong>ワークのポイント</strong>
+          「なぜそうしているのか？」を問い続けることで、農園の本当の強みが見えてきます。「当たり前」の中にこそお客様への価値が隠れています。
+        </div>
+      </div>
+
+      <!-- 5つのなぜ -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-magenta);"></div>
+          <div>
+            <div class="sec-title">「なぜ？」＆「ストーリー」を深掘りする</div>
+            <div class="sec-hint">各問いにじっくり向き合って答えてみましょう。正解はありません。思ったことをそのまま書いてください</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-cyan);">1</div>
+          <div class="q-content">
+            <div class="q-text">なぜ、この作物を選んだのですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="自由に記入してください…">水茄子は、ここ泉州の土と気候が生んだ宝物だから。他の土地では、同じ種を植えても同じ味にならない。この場所でしか育たない食材を、この場所の農家が届けることに意味がある。マンゴーは「なぜ関西でマンゴーを？」と必ず聞かれる。その「なぜ？」が、農園の個性になっている。（130字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-magenta);">2</div>
+          <div class="q-content">
+            <div class="q-text">なぜ、その栽培方法にこだわっているのですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="自由に記入してください…">土が死んでいたら、どんな肥料も農薬も意味がない。父から受け継いだのは土地だけでなく、「土をつくる哲学」だった。毎年仕込む自家製堆肥は、いわば農園の秘伝のタレ。30年分の微生物と記憶が積み重なっている。化学的に効率を追うより、土が喜ぶことをしてあげたい。（126字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-yellow); color: var(--wp-black);">3</div>
+          <div class="q-content">
+            <div class="q-text">なぜ、この農園（場所・土地）で農業をしているのですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="自由に記入してください…">この土地は、父が人生をかけて育てた場所。水茄子の糠漬けは泉州の食文化そのものだし、この黒土は関西でも特別な土壌だと言われている。「ここじゃなきゃ」という理由が、農園の唯一無二性になる。場所に選ばれた、という感覚がある。（109字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-cyan);">4</div>
+          <div class="q-content">
+            <div class="q-text">なぜ、お客様に届けたいと思っているのですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="自由に記入してください…">スーパーに並ぶ野菜には、顔も名前も土の話もない。でも農家には全部ある。その「物語」ごと届けることで、食べる人の体だけでなく心も豊かにできると思っている。特に子どもたちに「野菜ってこんなに美味しいんだ」と気づかせてあげたい。（111字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-magenta);">5</div>
+          <div class="q-content">
+            <div class="q-text">なぜ、今この時期に農園の情報を発信しようと思ったのですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="自由に記入してください…">娘たちが育って、それぞれの形でこの農園に関わり始めた今がタイミング。高校生がWebを、中学生が動画を、小学生がアプリを作る——これは「家族の農園がチームになる瞬間」。私一人が頑張るのではなく、麻生川家が一体となって発信するその瞬間を、今つくりたい。（124字）</div>
+          </div>
+        </div>
+
+      </div><!-- /.section -->
+    </div><!-- /.ws-body -->
+  </div><!-- /.ws-page PAGE2 -->
+
+
+  <!-- ===== PAGE 3: なぜ深掘り（続き）q6-10 ===== -->
+  <div class="ws-page">
+    <div class="ws-topbar">
+      <div class="ws-topbar-color" style="background: var(--wp-magenta);"></div>
+      <div class="ws-topbar-inner">
+        <div class="ws-topbar-left">
+          <div class="ws-work-badge" style="background: var(--wp-magenta);">WORK 2</div>
+          <div class="ws-page-title">ストーリーと強みを深掘りする</div>
+        </div>
+        <div class="ws-page-num">PAGE 3 / 8</div>
+      </div>
+    </div>
+    <div class="ws-body">
+
+      <div class="hint-box">
+        <div class="hint-icon">💬</div>
+        <div class="hint-text">
+          <strong>ワークのポイント</strong>
+          あなたの「経験」と「感情」がWebサイトで最も読まれるコンテンツになります。うまく書こうとせず、思ったままの言葉で大丈夫です。
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-magenta);"></div>
+          <div>
+            <div class="sec-title">ストーリー・強み・お客様の声を深掘りする</div>
+            <div class="sec-hint">Webサイトの「共感」「信頼」「ビジョン」を生み出す素材を引き出します</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-yellow); color: var(--wp-black);">6</div>
+          <div class="q-content">
+            <div class="q-text">農業を始めた頃の気持ちを教えてください。</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：不安だった、やりがいを感じた、誰かに背中を押してもらった…">最初の1年は、毎日が失敗の連続だった。水茄子の収穫タイミングが読めず、マンゴーは温室の温度管理を何度も間違えた。「私には向いていないんじゃないか」と何度も思った。でも不思議と辞めたいとは思わなかった。土を触っていると、不安が落ち着いていった。父も最初はそうだったんだろうな、と思いながら。（144字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-cyan);">7</div>
+          <div class="q-content">
+            <div class="q-text">農業をしてきた中で、一番苦労したこと・乗り越えた経験は何ですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：天候不順で収穫がゼロになった年、でも〇〇をきっかけに立ち直れた…">マンゴーの木が、寒波で一晩で半分枯れたことがある。何年もかけて育てていた木が、たった一夜で。あの朝は本当に泣いた。でも残った木を必死に手当てして、翌年少しだけ実がついた時の感動は今でも忘れられない。「諦めない農業」という言葉が、あの冬に生まれた。（123字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-magenta);">8</div>
+          <div class="q-content">
+            <div class="q-text">この農園の一番の自慢・誰にも負けないと思うことは何ですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：土づくりへのこだわり、品種の珍しさ、家族みんなで作っていること…">「関西で育てた水茄子とマンゴーを、同じ農家が届ける」という組み合わせは、日本広しといえどもほぼ存在しない。しかも伝統野菜と南国フルーツという、普通は交わらない二つが麻生川農園では一つになっている。この唯一無二の組み合わせが、うちの最大の個性だと思っている。（128字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-yellow); color: var(--wp-black);">9</div>
+          <div class="q-content">
+            <div class="q-text">お客様からもらって、一番嬉しかった言葉や反応を教えてください。</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：「毎年楽しみにしています」「子どもが喜んで食べてくれた」…">「水茄子を初めて食べた息子が、生でかじって目を丸くしました。野菜が苦手だったのに、これだけはおかわりするんです」というメッセージをいただいた時。農業をやっていて本当に良かったと思った瞬間だった。野菜が嫌いな子どもを動かす農産物を、私はつくっているんだと気づいた。（131字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-cyan);">10</div>
+          <div class="q-content">
+            <div class="q-text">10年後、この農園をどうしたいですか？娘さんたちへの想いも含めて教えてください。</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：家族みんなで続けていきたい、地域の人に愛される農園にしたい…">娘たちがそれぞれの得意を活かして農園に関わり続けてくれたら、それだけで十分。10年後には「麻生川農園」が一つのブランドとして自立して、娘たちが誇りを持って「うちの農園です」と言える場所にしたい。（97字）</div>
+          </div>
+        </div>
+      </div><!-- /.section q6-10 -->
+
+    </div><!-- /.ws-body -->
+  </div><!-- /.ws-page PAGE3 q6-10 -->
+
+
+  <!-- ===== PAGE 4: 価値観・想い・世界観 q11-15 ===== -->
+  <div class="ws-page">
+    <div class="ws-topbar">
+      <div class="ws-topbar-color" style="background: var(--wp-cyan);"></div>
+      <div class="ws-topbar-inner">
+        <div class="ws-topbar-left">
+          <div class="ws-work-badge" style="background: var(--wp-cyan);">WORK 2</div>
+          <div class="ws-page-title">価値観・想い・世界観を深掘りする</div>
+        </div>
+        <div class="ws-page-num">PAGE 4 / 8</div>
+      </div>
+    </div>
+    <div class="ws-body">
+
+      <div class="hint-box">
+        <div class="hint-icon">🌱</div>
+        <div class="hint-text">
+          <strong>ワークのポイント</strong>
+          Webサイトの「言葉」と「世界観」を作るための素材を引き出します。正解はありません。浮かんだイメージをそのまま書いてください。
+        </div>
+      </div>
+
+      <!-- 問い11〜15 -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-cyan);"></div>
+          <div>
+            <div class="sec-title">価値観・想い・世界観を深掘りする</div>
+            <div class="sec-hint">Webサイトの「言葉」と「世界観」を作るための素材を引き出します</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-magenta);">11</div>
+          <div class="q-content">
+            <div class="q-text">農園の作物を、どんなシーン・場面で食べてほしいですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：家族みんなで囲む食卓、大切な人への贈り物として…">水茄子は「父の日・母の日の贈り物」や「夏の帰省のお土産」として。マンゴーは「誕生日・記念日のサプライズギフト」として。特別な日に、特別な人のもとへ届いてほしい。そして、食卓で「これ、どこのやつ？」という会話が生まれると嬉しい。（113字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-yellow); color: var(--wp-black);">12</div>
+          <div class="q-content">
+            <div class="q-text">農業をしていて「ここだけは絶対に妥協できない」と思うことは何ですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：土づくり、収穫のタイミング、農薬を使わないこと…">収穫のタイミングだけは、絶対に妥協しない。水茄子は朝露が残る早朝に手で収穫する。マンゴーは自然落下を待つ。「まだかな」と思うくらいの我慢が、甘みと瑞々しさを最大限に引き出す。出荷のスピードを優先してタイミングを早めることは、農業への冒涜だと思っている。（126字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-cyan);">13</div>
+          <div class="q-content">
+            <div class="q-text">農園の作物を手にしたお客様に、どんな気持ちになってほしいですか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：安心してほしい、笑顔になってほしい、農園を身近に感じてほしい…">「こんな美味しいものが、こんな近くでつくられていたんだ」という驚きと親しみを感じてほしい。そして、農家の顔が見える食べ物を選ぶことが「当たり前」の選択肢になってほしい。農業を身近に感じてくれることで、次の世代の食への関心が育つと信じている。（120字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-magenta);">14</div>
+          <div class="q-content">
+            <div class="q-text">これまで農業を続けてこられた、一番の理由は何だと思いますか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：家族の笑顔、お客様の声、この土地への愛着…">父が守り続けたこの土を、「私の代で終わらせない」という責任感。そして3人の娘たちが、農作業を手伝いながらも「農園のこと、もっと多くの人に知ってほしいね」と言ってくれること。娘たちが農園の価値を信じてくれている限り、続けられる。（113字）</div>
+          </div>
+        </div>
+
+        <div class="q-block">
+          <div class="q-num" style="background: var(--wp-yellow); color: var(--wp-black);">15</div>
+          <div class="q-content">
+            <div class="q-text">自分の農園を一言・一色・一つの季節で表すとしたら、何が浮かびますか？</div>
+            <div class="q-write-input" contenteditable="true" data-ph="例：「温かい」「緑色」「秋の朝」…どんなイメージでもOK">一言：「受け継ぐ」。色：深みのある紫（水茄子の色）と太陽のオレンジ（マンゴーの色）が混ざった夕暮れ色。季節：梅雨明けの朝——水茄子の紫が露に濡れて光る、あの瞬間。父の農園の空気が一番濃く感じられる時間。（101字）</div>
+          </div>
+        </div>
+
+      </div><!-- /.section q11-15 -->
+
+    </div><!-- /.ws-body -->
+  </div><!-- /.ws-page PAGE4/7 -->
+
+
+  <!-- ===== PAGE 5: 価値観・お客様像 ===== -->
+  <div class="ws-page">
+    <div class="ws-topbar">
+      <div class="ws-topbar-color" style="background: var(--wp-cyan);"></div>
+      <div class="ws-topbar-inner">
+        <div class="ws-topbar-left">
+          <div class="ws-work-badge" style="background: var(--wp-cyan);">WORK 2</div>
+          <div class="ws-page-title">届けたいお客様を考える</div>
+        </div>
+        <div class="ws-page-num">PAGE 5 / 8</div>
+      </div>
+    </div>
+    <div class="ws-body">
+
+      <div class="hint-box">
+        <div class="hint-icon">👤</div>
+        <div class="hint-text">
+          <strong>ワークのポイント</strong>
+          「誰に届けたいか」が明確になると、Webサイトの言葉もデザインも自然と決まってきます。理想のお客様像をイメージしながら答えてみましょう。
+        </div>
+      </div>
+
+      <!-- お客様像 -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-yellow);"></div>
+          <div>
+            <div class="sec-title">届けたいお客様はどんな人？</div>
+            <div class="sec-hint">どんな人に来てほしい・買ってほしいですか？</div>
+          </div>
+        </div>
+        <div class="card-grid card-grid-2">
+          <div class="write-card">
+            <div class="write-card-label">どんな人に来てほしい？</div>
+            <div class="wlines editable-area" contenteditable="true" data-ph="例：地元の家族連れ、新鮮な野菜を求める方…">食の安全・産地を気にするお母さん。野菜嫌いの子どもを持つ家庭。贈り物に「ちょっと特別なもの」を探している人。農業・農家に興味があるが接点がない都市部の30〜50代。（82字）</div>
+          </div>
+          <div class="write-card">
+            <div class="write-card-label">どんな場面で使ってほしい？</div>
+            <div class="wlines editable-area" contenteditable="true" data-ph="例：贈り物・日常の食卓・料理教室…">夏ギフト・帰省土産として。家族の誕生日やお中元に。週1回の「ちょっといい食材」として日常使いに。料理好きな人が「旬の食材を使い切る喜び」を感じる場面として。（78字）</div>
+          </div>
+          <div class="write-card">
+            <div class="write-card-label">お客様が喜ぶこと・よくある感想</div>
+            <div class="wlines editable-area" contenteditable="true" data-ph="例：甘くて美味しい、安心して食べられる…">「こんなに瑞々しいナスは初めて」「子どもがおかわりした」「贈ったら感謝された」「マンゴーが届いた日が待ち遠しい」。農家の顔が見えることへの安心感を喜ぶ声が多い。（80字）</div>
+          </div>
+          <div class="write-card">
+            <div class="write-card-label">よくある質問・問い合わせ内容</div>
+            <div class="wlines editable-area" contenteditable="true" data-ph="例：どこで買える？農薬は使っている？…">「農薬は使っていますか？」「日持ちはどれくらいですか？」「水茄子の美味しい食べ方は？」「マンゴーの追熟は必要ですか？」「定期購入はできますか？」（72字）</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===== PAGE 3: Webサイトのコンテンツ設計 ===== -->
+  <div class="ws-page">
+    <div class="ws-topbar">
+      <div class="ws-topbar-color" style="background: var(--wp-yellow);"></div>
+      <div class="ws-topbar-inner">
+        <div class="ws-topbar-left">
+          <div class="ws-work-badge" style="background: var(--wp-yellow);">WORK 3</div>
+          <div class="ws-page-title">Webサイトに載せる内容を考える</div>
+        </div>
+        <div class="ws-page-num">PAGE 6 / 8</div>
+      </div>
+    </div>
+    <div class="ws-body">
+
+      <div class="hint-box">
+        <div class="hint-icon">🖥️</div>
+        <div class="hint-text">
+          <strong>ワークのポイント</strong>
+          ここで整理した内容を、高校生の娘さん（Webサイト担当）に渡します。「どんな言葉で何を伝えるか」を具体的に書いておきましょう。
+        </div>
+      </div>
+
+      <!-- キャッチコピー -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-yellow);"></div>
+          <div>
+            <div class="sec-title">農園を一言で表すキャッチコピー</div>
+            <div class="sec-hint">Webサイトで一番目立つ場所に入れる言葉です。候補をいくつか書いてみましょう</div>
+          </div>
+        </div>
+        <div class="card-grid card-grid-1">
+          <div class="write-card" style="min-height: 48px;">
+            <div class="write-card-label">候補①</div>
+            <div class="wlines editable-area short" contenteditable="true" data-ph="例：家族の愛情が育てた、大地の恵み">父の土が、娘たちの未来をつくる。（16字）</div>
+          </div>
+          <div class="write-card" style="min-height: 48px;">
+            <div class="write-card-label">候補②</div>
+            <div class="wlines editable-area short" contenteditable="true" data-ph="キャッチコピーを書いてみましょう…">泉州の黒土が育てた、本物の夏の味。（17字）</div>
+          </div>
+          <div class="write-card" style="min-height: 48px;">
+            <div class="write-card-label">候補③</div>
+            <div class="wlines editable-area short" contenteditable="true" data-ph="キャッチコピーを書いてみましょう…">水茄子とマンゴー——関西からしか届けられない、旬の贈りもの。（30字）</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- コンテンツチェック -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-cyan);"></div>
+          <div>
+            <div class="sec-title">Webサイトに掲載する情報チェック</div>
+            <div class="sec-hint">掲載できる情報に✔を入れ、詳細を右に記入してください</div>
+          </div>
+        </div>
+
+        <div class="check-list">
+          <div class="check-item">
+            <input type="checkbox" class="check-input" id="chk1">
+            <label class="check-label" for="chk1">
+              <svg class="check-icon" width="11" height="9" viewBox="0 0 11 9" fill="none"><polyline points="1,4.5 4.5,8 10,1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </label>
+            <div class="check-meta">
+              <div class="check-name">農園紹介（About）</div>
+              <div class="check-desc">農園の歴史・こだわり・家族の紹介</div>
+            </div>
+            <div class="check-write-input" contenteditable="true" data-ph="詳細メモ">代表・麻生川真樹代のプロフィール、父から受け継いだ農園の歴史、3人の娘との家族農園ストーリー（46字）</div>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" class="check-input" id="chk2">
+            <label class="check-label" for="chk2">
+              <svg class="check-icon" width="11" height="9" viewBox="0 0 11 9" fill="none"><polyline points="1,4.5 4.5,8 10,1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </label>
+            <div class="check-meta">
+              <div class="check-name">商品・作物一覧</div>
+              <div class="check-desc">品種名・特徴・価格帯・販売時期</div>
+            </div>
+            <div class="check-write-input" contenteditable="true" data-ph="詳細メモ">水茄子（泉州伝統野菜・収穫時期・価格・糠漬けセット）、マンゴー（品種・収穫時期・ギフト価格）（46字）</div>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" class="check-input" id="chk3">
+            <label class="check-label" for="chk3">
+              <svg class="check-icon" width="11" height="9" viewBox="0 0 11 9" fill="none"><polyline points="1,4.5 4.5,8 10,1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </label>
+            <div class="check-meta">
+              <div class="check-name">栽培方法・こだわり</div>
+              <div class="check-desc">有機・無農薬・土づくりへのこだわり</div>
+            </div>
+            <div class="check-write-input" contenteditable="true" data-ph="詳細メモ">30年かけた自家製堆肥・微生物農法、農薬最小限、収穫タイミングへのこだわり（自然落下マンゴー）（47字）</div>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" class="check-input" id="chk4">
+            <label class="check-label" for="chk4">
+              <svg class="check-icon" width="11" height="9" viewBox="0 0 11 9" fill="none"><polyline points="1,4.5 4.5,8 10,1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </label>
+            <div class="check-meta">
+              <div class="check-name">お客様の声・実績</div>
+              <div class="check-desc">喜びの声・リピート率・出荷先など</div>
+            </div>
+            <div class="check-write-input" contenteditable="true" data-ph="詳細メモ">「野菜嫌いの子どもがおかわりした」「贈ったら感謝された」などの実際の声を掲載（38字）</div>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" class="check-input" id="chk5">
+            <label class="check-label" for="chk5">
+              <svg class="check-icon" width="11" height="9" viewBox="0 0 11 9" fill="none"><polyline points="1,4.5 4.5,8 10,1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </label>
+            <div class="check-meta">
+              <div class="check-name">購入・問い合わせ方法</div>
+              <div class="check-desc">直売・ネット販売・電話など</div>
+            </div>
+            <div class="check-write-input" contenteditable="true" data-ph="詳細メモ">自社ECサイト・食べチョく・インスタDMで注文受付。ギフト包装・のし対応あり（38字）</div>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" class="check-input" id="chk6">
+            <label class="check-label" for="chk6">
+              <svg class="check-icon" width="11" height="9" viewBox="0 0 11 9" fill="none"><polyline points="1,4.5 4.5,8 10,1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </label>
+            <div class="check-meta">
+              <div class="check-name">農園体験・見学案内</div>
+              <div class="check-desc">体験受入の有無・予約方法など</div>
+            </div>
+            <div class="check-write-input" contenteditable="true" data-ph="詳細メモ">現時点では体験受入なし（将来的に検討中）（20字）</div>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" class="check-input" id="chk7">
+            <label class="check-label" for="chk7">
+              <svg class="check-icon" width="11" height="9" viewBox="0 0 11 9" fill="none"><polyline points="1,4.5 4.5,8 10,1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </label>
+            <div class="check-meta">
+              <div class="check-name">SNS・ブログ・最新情報</div>
+              <div class="check-desc">Instagram・X・農園ブログなど</div>
+            </div>
+            <div class="check-write-input" contenteditable="true" data-ph="詳細メモ">Instagram（栽培記録・収穫報告）・農園ブログ（レシピ・農業日記）を予定（39字）</div>
+          </div>
+          <div class="check-item">
+            <input type="checkbox" class="check-input" id="chk8">
+            <label class="check-label" for="chk8">
+              <svg class="check-icon" width="11" height="9" viewBox="0 0 11 9" fill="none"><polyline points="1,4.5 4.5,8 10,1" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </label>
+            <div class="check-meta">
+              <div class="check-name">その他（自由記入）</div>
+              <div class="check-desc">&nbsp;</div>
+            </div>
+            <div class="check-write-input" contenteditable="true" data-ph="詳細メモ">水茄子の美味しい食べ方レシピ、マンゴーの追熟方法、農園オリジナルの糠漬けレシピなど（41字）</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ===== PAGE 4: 写真素材チェック ===== -->
+  <div class="ws-page">
+    <div class="ws-topbar">
+      <div class="ws-topbar-color" style="background: var(--wp-gray-lt);"></div>
+      <div class="ws-topbar-inner">
+        <div class="ws-topbar-left">
+          <div class="ws-work-badge" style="background: var(--wp-gray-lt);">WORK 4</div>
+          <div class="ws-page-title">写真素材の確認と撮影計画</div>
+        </div>
+        <div class="ws-page-num">PAGE 7 / 8</div>
+      </div>
+    </div>
+    <div class="ws-body">
+
+      <div class="hint-box">
+        <div class="hint-icon">📸</div>
+        <div class="hint-text">
+          <strong>ワークのポイント</strong>
+          Webサイトの印象の70%は写真で決まります。今ある写真を確認して「使えるもの」と「撮り直しが必要なもの」を仕分けましょう。
+        </div>
+      </div>
+
+      <!-- 写真カテゴリ -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-gray-lt);"></div>
+          <div>
+            <div class="sec-title">Webサイトに必要な写真カテゴリ</div>
+            <div class="sec-hint">各カテゴリについて「OK / 撮り直し」を確認してください</div>
+          </div>
+        </div>
+
+        <div class="photo-grid">
+          <div class="photo-card">
+            <div class="photo-slot">
+              <div class="photo-slot-icon">🌾</div>
+              <div class="photo-slot-txt">写真を貼る<br>または番号を記入</div>
+            </div>
+            <div class="photo-body">
+              <div class="photo-name" style="color: var(--wp-cyan);">農場全体・風景</div>
+              <div class="photo-ideal">理想：広角・青空・季節感が伝わる</div>
+              <div class="ok-row">
+                <span class="ok-btn ok">✓ OK</span>
+                <span class="ok-btn ng">✗ 撮り直し</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-slot">
+              <div class="photo-slot-icon">🥬</div>
+              <div class="photo-slot-txt">写真を貼る<br>または番号を記入</div>
+            </div>
+            <div class="photo-body">
+              <div class="photo-name" style="color: var(--wp-magenta);">作物のアップ・収穫物</div>
+              <div class="photo-ideal">理想：自然光・みずみずしい質感</div>
+              <div class="ok-row">
+                <span class="ok-btn ok">✓ OK</span>
+                <span class="ok-btn ng">✗ 撮り直し</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-slot">
+              <div class="photo-slot-icon">👨‍👩‍👧‍👦</div>
+              <div class="photo-slot-txt">写真を貼る<br>または番号を記入</div>
+            </div>
+            <div class="photo-body">
+              <div class="photo-name" style="color: var(--wp-yellow);">家族・農作業の様子</div>
+              <div class="photo-ideal">理想：笑顔・自然体の表情</div>
+              <div class="ok-row">
+                <span class="ok-btn ok">✓ OK</span>
+                <span class="ok-btn ng">✗ 撮り直し</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-slot">
+              <div class="photo-slot-icon">🌱</div>
+              <div class="photo-slot-txt">写真を貼る<br>または番号を記入</div>
+            </div>
+            <div class="photo-body">
+              <div class="photo-name" style="color: var(--wp-cyan);">栽培過程・土づくり</div>
+              <div class="photo-ideal">理想：こだわりが伝わる一枚</div>
+              <div class="ok-row">
+                <span class="ok-btn ok">✓ OK</span>
+                <span class="ok-btn ng">✗ 撮り直し</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-slot">
+              <div class="photo-slot-icon">🚚</div>
+              <div class="photo-slot-txt">写真を貼る<br>または番号を記入</div>
+            </div>
+            <div class="photo-body">
+              <div class="photo-name" style="color: var(--wp-magenta);">出荷・販売の様子</div>
+              <div class="photo-ideal">理想：清潔感・信頼感が伝わる</div>
+              <div class="ok-row">
+                <span class="ok-btn ok">✓ OK</span>
+                <span class="ok-btn ng">✗ 撮り直し</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="photo-card">
+            <div class="photo-slot">
+              <div class="photo-slot-icon">📷</div>
+              <div class="photo-slot-txt">写真を貼る<br>または番号を記入</div>
+            </div>
+            <div class="photo-body">
+              <div class="photo-name" style="color: var(--wp-gray-dk);">季節の風景・その他</div>
+              <div class="photo-ideal">理想：季節感・農園の世界観</div>
+              <div class="ok-row">
+                <span class="ok-btn ok">✓ OK</span>
+                <span class="ok-btn ng">✗ 撮り直し</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 撮影計画メモ -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-yellow);"></div>
+          <div>
+            <div class="sec-title">撮影が必要な写真のメモ</div>
+            <div class="sec-hint">撮り直しが必要なもの：いつ・何を撮るか計画しましょう</div>
+          </div>
+        </div>
+        <div class="write-area wlines editable-area" contenteditable="true" data-ph="撮り直しが必要なもの、撮影日程の候補などを記入してください…" style="min-height: 72px;">水茄子の朝露アップショットは早朝6時台が黄金時間。マンゴーは自然落下の瞬間を狙いたい。家族写真は農作業着で撮ることで「働く農家」らしさが出る。スマホでも十分だが、光の向きだけ意識して逆光を避けること。（100字）</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+</div>
+
+<!-- ===== SAVE BAR ===== -->
+<div class="save-bar">
+  <div class="save-status" id="saveStatus">保存しました ✓</div>
+  <button class="save-btn" id="saveBtn" onclick="saveAll()">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="4" y="1" width="6" height="5" rx="1" fill="currentColor"/>
+      <rect x="3" y="7" width="8" height="5" rx="1" fill="currentColor"/>
+    </svg>
+    入力内容を保存
+  </button>
+</div>
+
+<script>
+  const SAVE_KEY = 'wp_worksheet_teacher';
+
+  // ===== SAVE =====
+  function saveAll() {
+    const data = {};
+
+    // cover inputs
+    document.querySelectorAll('input.cover-input').forEach(el => {
+      data[el.id] = el.value;
+    });
+
+    // contenteditable (td, div)
+    document.querySelectorAll('[contenteditable="true"]').forEach((el, i) => {
+      const key = el.id || el.dataset.saveKey || ('ce_' + i);
+      data[key] = el.innerHTML;
+    });
+
+    // checkboxes
+    document.querySelectorAll('input.check-input').forEach(el => {
+      data['chk_' + el.id] = el.checked;
+    });
+
+    // ok/ng buttons
+    document.querySelectorAll('.ok-row').forEach((row, i) => {
+      const ok = row.querySelector('.ok-btn.ok');
+      const ng = row.querySelector('.ok-btn.ng');
+      data['okng_ok_' + i] = ok.classList.contains('selected-ok');
+      data['okng_ng_' + i] = ng.classList.contains('selected-ng');
+    });
+
+    // textareas
+    document.querySelectorAll('textarea').forEach((el, i) => {
+      data['ta_' + i] = el.value;
+    });
+
+    localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+
+    // feedback
+    const btn = document.getElementById('saveBtn');
+    const status = document.getElementById('saveStatus');
+    btn.classList.add('saved');
+    btn.textContent = '保存完了 ✓';
+    status.classList.add('show');
+    setTimeout(() => {
+      btn.classList.remove('saved');
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="1" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="1" width="6" height="5" rx="1" fill="currentColor"/><rect x="3" y="7" width="8" height="5" rx="1" fill="currentColor"/></svg> 入力内容を保存';
+      status.classList.remove('show');
+    }, 2000);
+  }
+
+  // ===== LOAD =====
+  function loadAll() {
+    // teacher版：模範解答をHTMLに直書きしているため、
+    // localStorageの保存データでの上書きをしない
+    // （保存・手動編集は引き続き可能）
+    return;
+
+    // === 以下は無効化 ===
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    let data;
+    try { data = JSON.parse(raw); } catch(e) { return; }
+
+    // cover inputs
+    document.querySelectorAll('input.cover-input').forEach(el => {
+      if (data[el.id] !== undefined) el.value = data[el.id];
+    });
+
+    // contenteditable
+    document.querySelectorAll('[contenteditable="true"]').forEach((el, i) => {
+      const key = el.id || el.dataset.saveKey || ('ce_' + i);
+      if (data[key] !== undefined) el.innerHTML = data[key];
+    });
+
+    // checkboxes
+    document.querySelectorAll('input.check-input').forEach(el => {
+      const val = data['chk_' + el.id];
+      if (val !== undefined) el.checked = val;
+    });
+
+    // ok/ng buttons
+    document.querySelectorAll('.ok-row').forEach((row, i) => {
+      const ok = row.querySelector('.ok-btn.ok');
+      const ng = row.querySelector('.ok-btn.ng');
+      if (data['okng_ok_' + i]) ok.classList.add('selected-ok');
+      if (data['okng_ng_' + i]) ng.classList.add('selected-ng');
+    });
+
+    // textareas
+    document.querySelectorAll('textarea').forEach((el, i) => {
+      if (data['ta_' + i] !== undefined) el.value = data['ta_' + i];
+    });
+  }
+
+  // ===== AUTO SAVE (30秒ごと) =====
+  setInterval(saveAll, 30000);
+
+  // ===== LOAD ON START =====
+  window.addEventListener('DOMContentLoaded', loadAll);
+
+  // ===== OK / NG TOGGLE =====
+  document.querySelectorAll('.ok-row').forEach(row => {
+    const okBtn = row.querySelector('.ok-btn.ok');
+    const ngBtn = row.querySelector('.ok-btn.ng');
+    okBtn.addEventListener('click', () => {
+      okBtn.classList.toggle('selected-ok', !okBtn.classList.contains('selected-ok'));
+      ngBtn.classList.remove('selected-ng');
+    });
+    ngBtn.addEventListener('click', () => {
+      ngBtn.classList.toggle('selected-ng', !ngBtn.classList.contains('selected-ng'));
+      okBtn.classList.remove('selected-ok');
+    });
+  });
+</script>
+</body>
+</html>
+
+  <!-- ===== PAGE 8: 今後の展望・ライフプラン ===== -->
+  <div class="ws-page">
+    <div class="ws-topbar">
+      <div class="ws-topbar-color" style="background: var(--wp-yellow);"></div>
+      <div class="ws-topbar-inner">
+        <div class="ws-topbar-left">
+          <div class="ws-work-badge" style="background: var(--wp-yellow);">WORK 5</div>
+          <div class="ws-page-title">今後の展望・ライフプラン</div>
+        </div>
+        <div class="ws-page-num">PAGE 8 / 8</div>
+      </div>
+    </div>
+    <div class="ws-body">
+
+      <div class="hint-box">
+        <div class="hint-icon">🌟</div>
+        <div class="hint-text">
+          <strong>ワークのポイント</strong>
+          「これからどうなりたいか」を言葉にすることで、Webサイトに載せる「ビジョン」と「メッセージ」が生まれます。自由に夢を書いてみましょう。
+        </div>
+      </div>
+
+      <!-- 年間テーマ×時系列マトリクス -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-yellow);"></div>
+          <div>
+            <div class="sec-title">私のライフプラン</div>
+            <div class="sec-hint">各マスに「こうなっていたい」「これをやっていたい」姿を自由に書いてください</div>
+          </div>
+        </div>
+
+        <!-- テーブル形式：行＝テーマ、列＝年 -->
+        <div class="lp-wrap">
+          <table class="lp-tbl">
+            <thead>
+              <tr>
+                <th class="lp-th-label">テーマ</th>
+                <th class="lp-th-year"><span class="lp-year-num">今年</span><span class="lp-year-sub">2026年</span></th>
+                <th class="lp-th-year"><span class="lp-year-num">来年</span><span class="lp-year-sub">2027年</span></th>
+                <th class="lp-th-year"><span class="lp-year-num">再来年</span><span class="lp-year-sub">2028年</span></th>
+                <th class="lp-th-year"><span class="lp-year-num">4年後</span><span class="lp-year-sub">2029年</span></th>
+                <th class="lp-th-year"><span class="lp-year-num">5年後</span><span class="lp-year-sub">2030年</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="lp-row">
+                <td class="lp-td-label" style="border-left: 4px solid var(--wp-cyan);">
+                  <span class="lp-cat-icon">🌱</span>自己成長
+                </td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">農業とブランディングを両立させる基礎を固める。Webの言葉を自分で書けるようになる。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">農家×マーケターとしての自分を確立。講演・取材依頼が来るようになる。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">SNSフォロワー1万人突破。農業×食の発信者として認知される。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">農業体験ワークショップを開催。教える立場になる。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">「農家の言葉で食を語れる人」として、業界の外にも影響を与える。</td>
+              </tr>
+              <tr class="lp-row">
+                <td class="lp-td-label" style="border-left: 4px solid #E86060;">
+                  <span class="lp-cat-icon">💪</span>健 康
+                </td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">早起き習慣を定着させる（農業で自然と身につく）。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">体力維持のためのストレッチ・軽運動を習慣化。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">年2回の農閑期に旅行・リフレッシュを取り入れる。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">50代に向けた体づくりを意識的に始める。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">体と心が農業を続けられる状態を維持している。</td>
+              </tr>
+              <tr class="lp-row">
+                <td class="lp-td-label" style="border-left: 4px solid var(--wp-magenta);">
+                  <span class="lp-cat-icon">🏡</span>家 庭
+                </td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">娘3人それぞれが農園に関わる形をつくる（Web・動画・アプリ）。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">家族全員で農園の方向性を話し合う「農園会議」を月1で実施。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">長女のWebサイトが軌道に乗り、注文が家族で喜べるようになる。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">次女の動画がSNSでバズる瞬間が来る。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">「麻生川農園は家族全員でつくっている」と言える状態になっている。</td>
+              </tr>
+              <tr class="lp-row">
+                <td class="lp-td-label" style="border-left: 4px solid #2EA86A;">
+                  <span class="lp-cat-icon">💰</span>経 済
+                </td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">ネット販売で月10万円の売上を安定させる。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">ギフト需要を開拓し、夏ギフト単月で50万円を目指す。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">年商200万円を超え、農業が本業として成立する。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">マンゴーのプレミアムラインを立ち上げ、単価を上げる。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">年商500万円・農園ブランドとして自立した経営が実現している。</td>
+              </tr>
+              <tr class="lp-row lp-row-last">
+                <td class="lp-td-label" style="border-left: 4px solid var(--wp-yellow);">
+                  <span class="lp-cat-icon">🚜</span>仕 事
+                </td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">ワークシートを完成させ、Webサイトの言葉素材を揃える。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">自社ECサイトリニューアル・食べチョクで評価4.8以上を維持。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">B2B卸先を3社以上開拓。飲食店・ホテルとの取引を始める。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">「麻生川農園」のブランドロゴ・パッケージを統一デザインに。</td>
+                <td class="lp-td-write" contenteditable="true" data-ph="…">関西を代表する「個性派農園ブランド」として雑誌・メディアに掲載される。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 年間テーマ一言 -->
+      <div class="section">
+        <div class="sec-head">
+          <div class="sec-dot" style="background: var(--wp-magenta);"></div>
+          <div>
+            <div class="sec-title">今年（2026年）の年間テーマ・一言</div>
+            <div class="sec-hint">今年を漢字1文字・ひとことで表すなら？</div>
+          </div>
+        </div>
+        <div class="lp-theme-row">
+          <div class="lp-theme-card">
+            <div class="lp-theme-label">漢字1文字</div>
+            <div class="lp-theme-kanji" contenteditable="true" data-ph="例：挑">継</div>
+          </div>
+          <div class="lp-theme-card lp-theme-wide">
+            <div class="lp-theme-label">今年のひとこと宣言</div>
+            <div class="lp-theme-text" contenteditable="true" data-ph="例：家族みんなで農園を盛り上げる一年にする！">父から受け継いだ土と想いを、娘たちへ繋ぐ一年にする。言葉にして、届ける。それが今年の私の農業。</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+
